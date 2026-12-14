@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <plugin xmlns="http://www.phonegap.com/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
         id="com.lesfrancschatons.cordova.plugins.overappbrowser"
         version="1.2.1">
 
@@ -47,6 +48,23 @@
         <source-file src="src/android/OverAppBrowser.java" target-dir="src/com/lesfrancschatons/cordova/plugins/overappbrowser" />
         <source-file src="src/android/OverAppBrowserDialog.java" target-dir="src/com/lesfrancschatons/cordova/plugins/overappbrowser" />
         <source-file src="src/android/OverAppChromeClient.java" target-dir="src/com/lesfrancschatons/cordova/plugins/overappbrowser" />
+
+        <!-- Google Pay inside the WebView: Payment Request support (WebSettingsCompat.setPaymentRequestEnabled)
+             and visibility of the Google Pay app's PAY intents on Android 11+. -->
+        <framework src="androidx.webkit:webkit:1.14.0" />
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <queries>
+                <intent>
+                    <action android:name="org.chromium.intent.action.PAY" />
+                </intent>
+                <intent>
+                    <action android:name="org.chromium.intent.action.IS_READY_TO_PAY" />
+                </intent>
+                <intent>
+                    <action android:name="org.chromium.intent.action.UPDATE_PAYMENT_DETAILS" />
+                </intent>
+            </queries>
+        </config-file>
 
         <!-- <config-file target="config.xml" parent="/*">
             <feature name="OverAppBrowser">

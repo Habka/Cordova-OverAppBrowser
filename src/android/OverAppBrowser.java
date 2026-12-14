@@ -45,6 +45,8 @@ import android.webkit.CookieManager;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import androidx.webkit.WebSettingsCompat;
+import androidx.webkit.WebViewFeature;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -582,6 +584,12 @@ public class OverAppBrowser extends CordovaPlugin {
                 settings.setJavaScriptCanOpenWindowsAutomatically(true);
                 settings.setBuiltInZoomControls(showZoomControls);
                 settings.setPluginState(android.webkit.WebSettings.PluginState.ON);
+                // Google Pay on hosted payment pages (e.g. Worldpay) refuses to run in a WebView without the
+                // Payment Request API (error OR_BIBED_15). Needs Android System WebView 137+ and Play services
+                // 25.18.30+; on older devices the check is false and Google Pay is simply not offered.
+                if (WebViewFeature.isFeatureSupported(WebViewFeature.PAYMENT_REQUEST)) {
+                    WebSettingsCompat.setPaymentRequestEnabled(settings, true);
+                }
 
                 //Toggle whether this is enabled or not!
                 Bundle appSettings = cordova.getActivity().getIntent().getExtras();
